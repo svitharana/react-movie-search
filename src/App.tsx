@@ -4,6 +4,8 @@ import getMovies, { type MovieFilters } from "./components/movie-search";
 import DropDown from "./components/drop-down";
 import { genres, quality, ratings, sortBy } from "./parameters";
 import SearchBar from "./components/search-bar";
+import "./App.css";
+import "./components/components.css";
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -15,7 +17,7 @@ function App() {
   }, [pageNumber, params?.sort_by]);
 
   async function loadData() {
-    const data = await getMovies({ ...params, limit: 5, page: pageNumber });
+    const data = await getMovies({ ...params, limit: 20, page: pageNumber });
     setMovies(data.data.movies);
   }
 
@@ -31,7 +33,7 @@ function App() {
 
   return (
     <div>
-      <div>
+      <div className="filterContainer">
         <SearchBar
           searchValue={params?.query_term || ""}
           onChange={(e) => setParams({ ...params, query_term: e.target.value })}
@@ -62,7 +64,7 @@ function App() {
         ></DropDown>
         <button onClick={handleMovieSearch}>Search</button>
       </div>
-      <div>
+      <div className="movieContainer">
         <DropDown
           title="Sort by"
           value={params?.sort_by || ""}
@@ -71,17 +73,20 @@ function App() {
             setParams({ ...params, sort_by: e.target.value });
           }}
         ></DropDown>
-        {movies.map((item) => (
-          <MovieCard
-            title={item.title}
-            year={item.year}
-            rating={item.rating}
-            genres={item.genres}
-            summary={item.summary}
-          ></MovieCard>
-        ))}
+        <div className="moviesGrid">
+          {movies.map((item) => (
+            <MovieCard
+              title={item.title}
+              medium_cover_image={item.medium_cover_image}
+              year={item.year}
+              rating={item.rating}
+              genres={item.genres}
+              summary={item.summary}
+            ></MovieCard>
+          ))}
+        </div>
       </div>
-      <div>
+      <div className="pageContainer">
         <label>Page {pageNumber}</label>
         {pagesBreaks(10).map((item) => (
           <button key={item} onClick={() => setPage(item)}>

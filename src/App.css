@@ -1,0 +1,110 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0d1f2d;
+  color: #e0e0e0;
+  font-family: Arial, sans-serif;
+}
+
+.filterContainer {
+  background-color: #1a3a52;
+  padding: 20px;
+  margin-bottom: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  align-items: flex-end;
+}
+
+.filterContainer > div:first-child {
+  flex-basis: 100%;
+}
+
+.filterContainer > div:not(:first-child) {
+  flex: 1;
+  min-width: 150px;
+}
+
+.filterContainer button {
+  padding: 10px 20px;
+  background-color: #2d5f7a;
+  color: #e0e0e0;
+  border: 1px solid #3d7fa0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.filterContainer button:hover {
+  background-color: #3d7fa0;
+}
+
+.movieContainer {
+  padding: 20px;
+  min-height: calc(100vh - 400px);
+}
+
+.movieContainer > div:first-child {
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+}
+
+.movieContainer > div:first-child label {
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.movieContainer > div:first-child select {
+  padding: 8px 12px;
+  background-color: #1a3a52;
+  color: #e0e0e0;
+  border: 1px solid #3d7fa0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.moviesGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.pageContainer {
+  padding: 30px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: #1a3a52;
+  margin-top: 30px;
+}
+
+.pageContainer label {
+  margin-right: 20px;
+  font-weight: bold;
+  align-self: center;
+}
+
+.pageContainer button {
+  padding: 8px 15px;
+  background-color: #2d5f7a;
+  color: #e0e0e0;
+  border: 1px solid #3d7fa0;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.pageContainer button:hover {
+  background-color: #3d7fa0;
+}
+
+.pageContainer button:active {
+  background-color: #4d9fc0;
+}

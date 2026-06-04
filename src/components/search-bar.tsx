@@ -5,7 +5,7 @@ interface Props {
 
 export default function SearchBar({ searchValue, onChange }: Props) {
   return (
-    <div>
+    <div className="search-bar">
       <input
         type="text"
         value={searchValue}

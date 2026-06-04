@@ -7,7 +7,7 @@ interface DropMenu {
 
 export default function DropDown({ title, value, data, onChange }: DropMenu) {
   return (
-    <div>
+    <div className="drop-down">
       <label>{title}</label>
       <select value={value} onChange={(e) => onChange(e)}>
         <option value="">All</option>
