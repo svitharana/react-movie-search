@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import MovieCard, { type Movie } from "./movie-card";
-import getMovies, { type MovieFilters } from "./movie-search";
-import DropDown from "./drop-down";
+import MovieCard, { type Movie } from "./components/movie-card";
+import getMovies, { type MovieFilters } from "./components/movie-search";
+import DropDown from "./components/drop-down";
 import { genres, quality, ratings, sortBy } from "./parameters";
+import SearchBar from "./components/search-bar";
 
 function App() {
   const [movies, setMovies] = useState<Movie[]>([]);
@@ -31,6 +32,10 @@ function App() {
   return (
     <div>
       <div>
+        <SearchBar
+          searchValue={params?.query_term || ""}
+          onChange={(e) => setParams({ ...params, query_term: e.target.value })}
+        ></SearchBar>
         <DropDown
           title="Genre"
           value={params?.genre || ""}

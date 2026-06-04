@@ -7,6 +7,7 @@ export interface MovieFilters {
     minimum_rating?: string;
     quality?: string;
     sort_by?: string;
+    query_term?: string;
 }
 export default async function getMovies(filters?: MovieFilters) {
     
