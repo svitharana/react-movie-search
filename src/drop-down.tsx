@@ -10,7 +10,7 @@ export default function DropDown({ title, value, data, onChange }: DropMenu) {
     <div>
       <label>{title}</label>
       <select value={value} onChange={(e) => onChange(e)}>
-        <option value="">default</option>
+        <option value="">All</option>
         {data.map((item) => (
           <option value={item}>{item}</option>
         ))}

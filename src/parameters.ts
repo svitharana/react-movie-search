@@ -27,4 +27,17 @@ export const genres = [
     "Western",
   ];
 
-  export const ratings = [0, 1, 2, 3,4, 5, 6, 7, 8, 9]
+  export const ratings = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+
+  export const quality = ["480p", "720p", "1080p", "1080p.x265", "2160p", "3D"];
+  
+  export const sortBy = [
+  "title",
+  "year",
+  "rating",
+  "peers",
+  "seeds",
+  "download_count",
+  "like_count",
+  "date_added"
+]

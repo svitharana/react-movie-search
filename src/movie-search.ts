@@ -2,7 +2,11 @@ const BASE_URL = "https://movies-api.accel.li/api/v2/list_movies.json"
 
 export interface MovieFilters {
     limit?: number;
+    page?:number;
     genre?: string;
+    minimum_rating?: string;
+    quality?: string;
+    sort_by?: string;
 }
 export default async function getMovies(filters?: MovieFilters) {
     

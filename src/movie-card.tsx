@@ -15,10 +15,10 @@ export default function MovieCard({
 }: Movie) {
   return (
     <div>
-      <h1>{title}</h1>
-      <h2>{year}</h2>
-      <h3>{rating}</h3>
-      <h3>{genres}</h3>
+      <h2>{title}</h2>
+      <h4>{year}</h4>
+      <h5>{rating}</h5>
+      <h5>{genres.join(" • ")}</h5>
       <p>{summary}</p>
     </div>
   );
